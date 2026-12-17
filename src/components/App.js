@@ -33,9 +33,19 @@ const App = () => {
     { name: 'Tirupati', country: 'India' },
     ]
     
+    let count = 1;
+    const filteredCity = cityList.filter(city => city.country === "India").map((city)=>{
+      return {...city,key:"location"+count++};
+    });
   return (
     <div id="main">
-               {/* Do not remove the main div */}
+        {
+          <ol>
+            {filteredCity.map((city)=>{
+              return <li key={city.key}>{city.name}</li>
+            })}
+          </ol>
+        }
     </div>
   )
 }
